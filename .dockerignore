@@ -1,0 +1,8 @@
+.git
+__pycache__/
+*.pyc
+.venv/
+data/uploads/*
+data/test_*.png
+*.pptx
+node_modules/

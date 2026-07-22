@@ -124,7 +124,8 @@ async def run_stream(req: Request):
                 break
             yield f"data: {json.dumps(item, default=str)}\n\n"
 
-    return StreamingResponse(gen(), media_type="text/event-stream")
+    return StreamingResponse(gen(), media_type="text/event-stream",
+                             headers={"X-Accel-Buffering": "no", "Cache-Control": "no-cache"})
 
 
 def _jsonable(v):
@@ -144,3 +145,9 @@ def index():
 
 if os.path.isdir(FRONTEND):
     app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
+
+
+if __name__ == "__main__":
+    import uvicorn
+    port = int(os.getenv("PORT", "8017"))
+    uvicorn.run(app, host="0.0.0.0", port=port)

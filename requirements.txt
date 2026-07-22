@@ -1,4 +1,4 @@
-# --- Core (required) ---
+# --- Runtime (slim; enough to run everything with the offline grounded model) ---
 fastapi
 uvicorn[standard]
 python-multipart
@@ -6,11 +6,7 @@ numpy
 pypdf
 pillow
 httpx
+openai            # enables Groq/OpenAI when a key is provided; app runs fine without it
 
-# --- Optional: real LLM providers (offline grounded model works without these) ---
-openai            # OpenAI + Groq (OpenAI-compatible) chat
-# groq            # optional native client (not required; we use the openai client)
-
-# --- Optional: better embeddings / neural captioning ---
-sentence-transformers   # MiniLM embeddings (default is a zero-download hashing embedder)
-# transformers          # BLIP image captioning (mm.caption use_model=true)
+# Optional heavy extras (MiniLM embeddings, BLIP captions) live in requirements-full.txt
+# and are NOT needed for hosting — the default embedder is a zero-dependency hashing model.

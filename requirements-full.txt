@@ -1,0 +1,6 @@
+# Full local install (adds real neural embeddings + image captioning).
+# Only needed if you select the "minilm" embedder or BLIP captioning.
+-r requirements.txt
+sentence-transformers
+transformers
+torch
