@@ -315,6 +315,7 @@ function escapeHtml(s) { return String(s).replace(/[&<>]/g, c => ({ '&': '&amp;'
 /* ---------- toolbar + templates ---------- */
 function wireToolbar() {
   $('#btnRun').addEventListener('click', run);
+  $('#btnFit').addEventListener('click', fitView);
   $('#btnClear').addEventListener('click', () => { state.nodes = []; state.edges = []; state.sel = null; $('#world').innerHTML = ''; redrawEdges(); renderInspector(); });
   $('#btnExport').addEventListener('click', () => {
     const g = { name: 'my-graph', nodes: state.nodes, edges: state.edges };
@@ -337,6 +338,27 @@ function wireToolbar() {
     tp.classList.add('show');
   });
 }
+function nodeHeight(node) {
+  const sp = SPECS[node.type]; if (!sp) return 74;
+  const rows = Math.max(sp.inputs.length, sp.outputs.length);
+  return HEADER + 8 + rows * PORT_DY + 10;
+}
+function fitView() {
+  if (!state.nodes.length) return;
+  let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+  state.nodes.forEach(n => {
+    minX = Math.min(minX, n.x); minY = Math.min(minY, n.y);
+    maxX = Math.max(maxX, n.x + NODE_W); maxY = Math.max(maxY, n.y + nodeHeight(n));
+  });
+  const wrap = $('#canvaswrap').getBoundingClientRect();
+  const pad = 50, gw = maxX - minX, gh = maxY - minY;
+  let s = Math.min((wrap.width - pad * 2) / gw, (wrap.height - pad * 2) / gh, 1);
+  s = Math.max(0.3, s);
+  state.view.scale = s;
+  state.view.tx = pad - minX * s + Math.max(0, (wrap.width - pad * 2 - gw * s) / 2);
+  state.view.ty = pad - minY * s;
+  applyTransform();
+}
 function loadGraph(g) {
   state.nodes = []; state.edges = []; $('#world').innerHTML = ''; state.sel = null;
   (g.nodes || []).forEach(n => {
@@ -345,6 +367,6 @@ function loadGraph(g) {
     state.nodes.push(node); renderNode(node);
   });
   state.edges = (g.edges || []).map(e => ({ id: e.id || uid('e'), source: e.source, sourceHandle: e.sourceHandle || 'out', target: e.target, targetHandle: e.targetHandle || 'in' }));
-  redrawEdges(); renderInspector();
+  redrawEdges(); renderInspector(); fitView();
 }
 boot();
