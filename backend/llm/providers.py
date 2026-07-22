@@ -10,6 +10,26 @@ from __future__ import annotations
 from .base import BaseLLM
 
 
+class SafeLLM(BaseLLM):
+    """Wraps a real provider so any runtime failure (unreachable Ollama, bad key,
+    timeout, rate-limit) transparently falls back to the offline grounded model.
+    A misconfigured provider therefore degrades gracefully instead of erroring
+    every LLM node in the graph."""
+
+    def __init__(self, primary, fallback):
+        self.primary, self.fallback = primary, fallback
+        self.name = primary.name
+        self.online = primary.online
+        self.degraded = False
+
+    def generate(self, *args, **kwargs):
+        try:
+            return self.primary.generate(*args, **kwargs)
+        except Exception:
+            self.degraded = True
+            return self.fallback.generate(*args, **kwargs)
+
+
 def _compose(prompt, system, context):
     msgs = []
     sysmsg = system or ("You are AgentWeave, a precise assistant. Answer only from the "

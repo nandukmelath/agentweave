@@ -12,7 +12,7 @@ def make_llm(params: dict | None = None):
         if provider == "offline":
             return MockLLM()
         if provider in ("openai", "groq"):
-            from .providers import OpenAICompatLLM
+            from .providers import OpenAICompatLLM, SafeLLM
             if provider == "groq":
                 key = params.get("api_key") or os.getenv("GROQ_API_KEY")
                 base = "https://api.groq.com/openai/v1"
@@ -22,12 +22,13 @@ def make_llm(params: dict | None = None):
                 base = params.get("base_url")
                 model = params.get("model") or "gpt-4o-mini"
             if not key:
-                return MockLLM()
-            return OpenAICompatLLM(key, model, base, name=provider)
+                return MockLLM()   # no key -> stay offline, never error
+            return SafeLLM(OpenAICompatLLM(key, model, base, name=provider), MockLLM())
         if provider == "ollama":
-            from .providers import OllamaLLM
-            return OllamaLLM(params.get("model") or "llama3.1",
-                             params.get("base_url") or "http://localhost:11434")
+            from .providers import OllamaLLM, SafeLLM
+            return SafeLLM(OllamaLLM(params.get("model") or "llama3.1",
+                                     params.get("base_url") or "http://localhost:11434"),
+                           MockLLM())
     except Exception:
         return MockLLM()
     return MockLLM()
