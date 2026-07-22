@@ -36,6 +36,14 @@ os.chdir(ROOT)  # so relative data/ paths in templates resolve regardless of lau
 app = FastAPI(title="AgentWeave")
 
 
+@app.middleware("http")
+async def _no_cache(request: Request, call_next):
+    resp = await call_next(request)
+    if request.url.path.startswith("/static") or request.url.path == "/":
+        resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+    return resp
+
+
 @app.get("/api/health")
 def health():
     return {"ok": True, "nodes": len(catalogue())}
