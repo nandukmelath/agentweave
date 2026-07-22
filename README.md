@@ -39,7 +39,12 @@ python -m uvicorn backend.app:app --port 8017
 ```
 or just double-click **`run.bat`** (Windows) / run **`./run.sh`**.
 
-Then click **📂 Templates → ⑥ Grand Agentic-RAG Pipeline**, press **▶ Run**, and watch it execute.
+Then click **📂 Templates → ⑦ Agentic-AI Command Center (ALL modules)**, press
+**▶ Run**, and watch the whole system execute. This flagship graph wires **all 29
+node types** (34 nodes, 48 edges) into one demo: parent-doc + hybrid + rerank +
+compression retrieval feeding a ReAct tool agent, a RAG answerer, self-correcting
+Agentic-RAG, a Reflexion loop, and a multi-agent crew — plus multimodal vision,
+dual evaluation, and a responsible-AI guard. (Template ⑥ is a smaller version.)
 
 ### Use a real LLM (optional)
 Pick a provider in the top-right dropdown, or set an env var before launching:

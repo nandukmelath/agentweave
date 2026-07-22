@@ -31,9 +31,13 @@ def analyze(path) -> dict:
     gray = arr.mean(2)
     edges = float(np.abs(np.diff(gray, axis=0)).mean() + np.abs(np.diff(gray, axis=1)).mean())
     aspect = "portrait" if h > w * 1.2 else "landscape" if w > h * 1.2 else "square"
-    is_doc = colorfulness < 55 and edges > 8 and brightness > 0.6
+    # saturation = how far from grayscale each pixel is; documents/scans are near-gray
+    px = arr.reshape(-1, 3)
+    saturation = float((px.max(1) - px.min(1)).mean())
+    is_doc = saturation < 28 and edges > 6 and brightness > 0.55
     return {"w": w, "h": h, "aspect": aspect, "brightness": round(brightness, 2),
             "colorfulness": round(colorfulness, 1), "edge_density": round(edges, 1),
+            "saturation": round(saturation, 1),
             "dominant_color": _name_color(mean), "is_document": is_doc,
             "mean_rgb": [int(x) for x in mean]}
 

@@ -1,0 +1,651 @@
+{
+  "name": "\u2466 Agentic-AI Command Center (ALL modules)",
+  "description": "Flagship demo: every module wired into one system \u2014 parent-doc + hybrid + rerank + compression retrieval feeding a ReAct tool agent, RAG answerer, self-correcting Agentic-RAG, Reflexion, and a multi-agent crew, plus multimodal vision, dual evaluation, and a responsible-AI guard.",
+  "nodes": [
+    {
+      "id": "q",
+      "type": "input.query",
+      "data": {
+        "text": "Executive brief: how do advanced retrievers, agentic RAG and multi-agent systems work together? Also compute 15% of 240 and check the sales data."
+      },
+      "position": {
+        "x": 30,
+        "y": 30
+      }
+    },
+    {
+      "id": "q2",
+      "type": "input.query",
+      "data": {
+        "text": "What is the dominant colour and is it a document?"
+      },
+      "position": {
+        "x": 30,
+        "y": 165
+      }
+    },
+    {
+      "id": "docs",
+      "type": "input.docs",
+      "data": {
+        "source": "data/agentic_ai.md"
+      },
+      "position": {
+        "x": 30,
+        "y": 435
+      }
+    },
+    {
+      "id": "img",
+      "type": "mm.image",
+      "data": {
+        "path": "data/sample_scan.png"
+      },
+      "position": {
+        "x": 30,
+        "y": 840
+      }
+    },
+    {
+      "id": "emb",
+      "type": "rag.embedder",
+      "data": {
+        "model": "auto"
+      },
+      "position": {
+        "x": 30,
+        "y": 1110
+      }
+    },
+    {
+      "id": "llm",
+      "type": "llm.config",
+      "data": {
+        "provider": "offline"
+      },
+      "position": {
+        "x": 30,
+        "y": 1245
+      }
+    },
+    {
+      "id": "ch",
+      "type": "rag.chunker",
+      "data": {
+        "strategy": "recursive",
+        "size": 500,
+        "overlap": 80
+      },
+      "position": {
+        "x": 280,
+        "y": 435
+      }
+    },
+    {
+      "id": "vs",
+      "type": "rag.vectorstore",
+      "data": {},
+      "position": {
+        "x": 530,
+        "y": 300
+      }
+    },
+    {
+      "id": "bm",
+      "type": "rag.bm25",
+      "data": {},
+      "position": {
+        "x": 530,
+        "y": 570
+      }
+    },
+    {
+      "id": "pd",
+      "type": "retriever.parentdoc",
+      "data": {},
+      "position": {
+        "x": 530,
+        "y": 840
+      }
+    },
+    {
+      "id": "rd",
+      "type": "retriever.dense",
+      "data": {
+        "k": 6
+      },
+      "position": {
+        "x": 780,
+        "y": 300
+      }
+    },
+    {
+      "id": "rb",
+      "type": "retriever.bm25",
+      "data": {},
+      "position": {
+        "x": 780,
+        "y": 570
+      }
+    },
+    {
+      "id": "hy",
+      "type": "retriever.hybrid",
+      "data": {},
+      "position": {
+        "x": 1030,
+        "y": 435
+      }
+    },
+    {
+      "id": "rr",
+      "type": "retriever.rerank",
+      "data": {
+        "method": "mmr"
+      },
+      "position": {
+        "x": 1280,
+        "y": 435
+      }
+    },
+    {
+      "id": "cmp",
+      "type": "retriever.compression",
+      "data": {},
+      "position": {
+        "x": 1530,
+        "y": 435
+      }
+    },
+    {
+      "id": "calc",
+      "type": "agent.tool",
+      "data": {
+        "tool": "calculator"
+      },
+      "position": {
+        "x": 780,
+        "y": 840
+      }
+    },
+    {
+      "id": "sql",
+      "type": "agent.tool",
+      "data": {
+        "tool": "sql"
+      },
+      "position": {
+        "x": 780,
+        "y": 975
+      }
+    },
+    {
+      "id": "py",
+      "type": "agent.tool",
+      "data": {
+        "tool": "python"
+      },
+      "position": {
+        "x": 780,
+        "y": 1110
+      }
+    },
+    {
+      "id": "mem",
+      "type": "agent.memory",
+      "data": {
+        "type": "vector"
+      },
+      "position": {
+        "x": 1030,
+        "y": 975
+      }
+    },
+    {
+      "id": "react",
+      "type": "agent.react",
+      "data": {
+        "max_steps": 5
+      },
+      "position": {
+        "x": 1280,
+        "y": 840
+      }
+    },
+    {
+      "id": "struct",
+      "type": "agent.structured",
+      "data": {
+        "fields": "answer,confidence"
+      },
+      "position": {
+        "x": 1530,
+        "y": 840
+      }
+    },
+    {
+      "id": "ans",
+      "type": "rag.answer",
+      "data": {
+        "k": 4
+      },
+      "position": {
+        "x": 1780,
+        "y": 300
+      }
+    },
+    {
+      "id": "ar",
+      "type": "flow.agentic_rag",
+      "data": {
+        "k": 4,
+        "max_iters": 2
+      },
+      "position": {
+        "x": 1780,
+        "y": 435
+      }
+    },
+    {
+      "id": "crew",
+      "type": "crew.multiagent",
+      "data": {
+        "process": "evaluator_optimizer"
+      },
+      "position": {
+        "x": 1780,
+        "y": 570
+      }
+    },
+    {
+      "id": "rf",
+      "type": "flow.reflexion",
+      "data": {
+        "max_iters": 2
+      },
+      "position": {
+        "x": 1780,
+        "y": 705
+      }
+    },
+    {
+      "id": "cap",
+      "type": "mm.caption",
+      "data": {},
+      "position": {
+        "x": 280,
+        "y": 705
+      }
+    },
+    {
+      "id": "vqa",
+      "type": "mm.vqa",
+      "data": {},
+      "position": {
+        "x": 280,
+        "y": 840
+      }
+    },
+    {
+      "id": "insp",
+      "type": "mm.docinspect",
+      "data": {},
+      "position": {
+        "x": 280,
+        "y": 975
+      }
+    },
+    {
+      "id": "ev",
+      "type": "eval.rag",
+      "data": {},
+      "position": {
+        "x": 2030,
+        "y": 300
+      }
+    },
+    {
+      "id": "evr",
+      "type": "eval.retrieval",
+      "data": {
+        "k": 4
+      },
+      "position": {
+        "x": 2030,
+        "y": 435
+      }
+    },
+    {
+      "id": "guard",
+      "type": "util.responsible",
+      "data": {},
+      "position": {
+        "x": 2030,
+        "y": 570
+      }
+    },
+    {
+      "id": "out_main",
+      "type": "output.answer",
+      "data": {
+        "label": "\u2605 Final Brief"
+      },
+      "position": {
+        "x": 2280,
+        "y": 570
+      }
+    },
+    {
+      "id": "out_agent",
+      "type": "output.answer",
+      "data": {
+        "label": "Agent JSON"
+      },
+      "position": {
+        "x": 1780,
+        "y": 840
+      }
+    },
+    {
+      "id": "out_mm",
+      "type": "output.answer",
+      "data": {
+        "label": "Vision Caption"
+      },
+      "position": {
+        "x": 530,
+        "y": 705
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs",
+      "target": "ch",
+      "sourceHandle": "out",
+      "targetHandle": "docs"
+    },
+    {
+      "source": "ch",
+      "target": "vs",
+      "sourceHandle": "out",
+      "targetHandle": "chunks"
+    },
+    {
+      "source": "ch",
+      "target": "bm",
+      "sourceHandle": "out",
+      "targetHandle": "chunks"
+    },
+    {
+      "source": "emb",
+      "target": "vs",
+      "sourceHandle": "out",
+      "targetHandle": "embedder"
+    },
+    {
+      "source": "docs",
+      "target": "pd",
+      "sourceHandle": "out",
+      "targetHandle": "docs"
+    },
+    {
+      "source": "emb",
+      "target": "pd",
+      "sourceHandle": "out",
+      "targetHandle": "embedder"
+    },
+    {
+      "source": "vs",
+      "target": "rd",
+      "sourceHandle": "out",
+      "targetHandle": "vectorstore"
+    },
+    {
+      "source": "bm",
+      "target": "rb",
+      "sourceHandle": "out",
+      "targetHandle": "bm25"
+    },
+    {
+      "source": "rd",
+      "target": "hy",
+      "sourceHandle": "out",
+      "targetHandle": "dense"
+    },
+    {
+      "source": "rb",
+      "target": "hy",
+      "sourceHandle": "out",
+      "targetHandle": "lexical"
+    },
+    {
+      "source": "hy",
+      "target": "rr",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "emb",
+      "target": "rr",
+      "sourceHandle": "out",
+      "targetHandle": "embedder"
+    },
+    {
+      "source": "llm",
+      "target": "rr",
+      "sourceHandle": "out",
+      "targetHandle": "llm"
+    },
+    {
+      "source": "rr",
+      "target": "cmp",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "llm",
+      "target": "cmp",
+      "sourceHandle": "out",
+      "targetHandle": "llm"
+    },
+    {
+      "source": "calc",
+      "target": "react",
+      "sourceHandle": "out",
+      "targetHandle": "tools"
+    },
+    {
+      "source": "sql",
+      "target": "react",
+      "sourceHandle": "out",
+      "targetHandle": "tools"
+    },
+    {
+      "source": "py",
+      "target": "react",
+      "sourceHandle": "out",
+      "targetHandle": "tools"
+    },
+    {
+      "source": "mem",
+      "target": "react",
+      "sourceHandle": "out",
+      "targetHandle": "memory"
+    },
+    {
+      "source": "cmp",
+      "target": "react",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "q",
+      "target": "react",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "llm",
+      "target": "react",
+      "sourceHandle": "out",
+      "targetHandle": "llm"
+    },
+    {
+      "source": "react",
+      "target": "struct",
+      "sourceHandle": "answer",
+      "targetHandle": "text"
+    },
+    {
+      "source": "struct",
+      "target": "out_agent",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    },
+    {
+      "source": "q",
+      "target": "ans",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "cmp",
+      "target": "ans",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "llm",
+      "target": "ans",
+      "sourceHandle": "out",
+      "targetHandle": "llm"
+    },
+    {
+      "source": "q",
+      "target": "ev",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "ans",
+      "target": "ev",
+      "sourceHandle": "answer",
+      "targetHandle": "answer"
+    },
+    {
+      "source": "ans",
+      "target": "ev",
+      "sourceHandle": "context",
+      "targetHandle": "context"
+    },
+    {
+      "source": "cmp",
+      "target": "evr",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "q",
+      "target": "evr",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "q",
+      "target": "ar",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "cmp",
+      "target": "ar",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "llm",
+      "target": "ar",
+      "sourceHandle": "out",
+      "targetHandle": "llm"
+    },
+    {
+      "source": "q",
+      "target": "crew",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "cmp",
+      "target": "crew",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "llm",
+      "target": "crew",
+      "sourceHandle": "out",
+      "targetHandle": "llm"
+    },
+    {
+      "source": "q",
+      "target": "rf",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "pd",
+      "target": "rf",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "llm",
+      "target": "rf",
+      "sourceHandle": "out",
+      "targetHandle": "llm"
+    },
+    {
+      "source": "img",
+      "target": "cap",
+      "sourceHandle": "out",
+      "targetHandle": "image"
+    },
+    {
+      "source": "img",
+      "target": "vqa",
+      "sourceHandle": "out",
+      "targetHandle": "image"
+    },
+    {
+      "source": "q2",
+      "target": "vqa",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "img",
+      "target": "insp",
+      "sourceHandle": "out",
+      "targetHandle": "image"
+    },
+    {
+      "source": "cap",
+      "target": "out_mm",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    },
+    {
+      "source": "ar",
+      "target": "guard",
+      "sourceHandle": "answer",
+      "targetHandle": "text"
+    },
+    {
+      "source": "guard",
+      "target": "out_main",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    }
+  ]
+}

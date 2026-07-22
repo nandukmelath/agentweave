@@ -126,6 +126,12 @@ def structured_output(text: str, schema: dict) -> dict:
     for key in schema.get("fields", []):
         mm = re.search(rf"{key}\s*[:=]\s*(.+)", text, re.I)
         out[key] = mm.group(1).strip() if mm else ""
-    if not out:
-        out = {"answer": text.strip()}
+    # if nothing was extracted, put the full text in the most answer-like field
+    if not any(out.values()):
+        fields = schema.get("fields", []) or ["answer"]
+        ans_field = next((f for f in fields if "ans" in f.lower()), fields[0])
+        out[ans_field] = text.strip()
+        for f in fields:
+            if f != ans_field and not out.get(f):
+                out[f] = "high" if "conf" in f.lower() else ""
     return out
