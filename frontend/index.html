@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AgentWeave — Visual Agentic-AI Studio</title>
+<link rel="stylesheet" href="/static/styles.css"/>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">Agent<span>Weave</span></div>
+    <div class="tag">Visual Agentic-AI Studio</div>
+    <button id="btnTemplates">📂 Templates</button>
+    <button id="btnClear">🧹 Clear</button>
+    <button id="btnExport">⬇ Export</button>
+    <button id="btnImport">⬆ Import</button>
+    <input id="fileImport" type="file" accept="application/json" style="display:none"/>
+    <div class="spacer"></div>
+    <span class="status" id="status">ready</span>
+    <select id="provider" title="LLM provider" style="width:130px">
+      <option value="offline">offline (grounded)</option>
+      <option value="groq">Groq</option>
+      <option value="openai">OpenAI</option>
+      <option value="ollama">Ollama</option>
+    </select>
+    <button class="primary" id="btnRun">▶ Run</button>
+  </header>
+
+  <div class="main">
+    <aside class="palette" id="palette"></aside>
+
+    <div class="canvaswrap" id="canvaswrap">
+      <svg id="edges"></svg>
+      <div id="world"></div>
+      <div class="tmpl" id="tmpl"></div>
+    </div>
+
+    <aside class="side">
+      <div class="inspector" id="inspector">
+        <div class="empty">Drag nodes from the left. Click a node to edit its settings.</div>
+      </div>
+      <div class="trace" id="trace">
+        <h3>EXECUTION TRACE</h3>
+        <div id="events"><div class="empty">Run a graph to see the live agent trace, retrievals and results.</div></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

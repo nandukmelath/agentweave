@@ -1,0 +1,214 @@
+{
+  "name": "\u2460 Hybrid RAG (dense + BM25 + rerank)",
+  "description": "Loader \u2192 chunk \u2192 vector store + BM25 \u2192 RRF hybrid \u2192 MMR rerank \u2192 grounded answer \u2192 eval",
+  "nodes": [
+    {
+      "id": "q",
+      "type": "input.query",
+      "data": {
+        "text": "What is hybrid retrieval and how does it reduce hallucination?"
+      },
+      "position": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    {
+      "id": "d",
+      "type": "input.docs",
+      "data": {
+        "source": "data/agentic_ai.md"
+      },
+      "position": {
+        "x": 40,
+        "y": 320
+      }
+    },
+    {
+      "id": "ch",
+      "type": "rag.chunker",
+      "data": {
+        "strategy": "recursive",
+        "size": 500,
+        "overlap": 80
+      },
+      "position": {
+        "x": 290,
+        "y": 320
+      }
+    },
+    {
+      "id": "vs",
+      "type": "rag.vectorstore",
+      "data": {},
+      "position": {
+        "x": 540,
+        "y": 180
+      }
+    },
+    {
+      "id": "bm",
+      "type": "rag.bm25",
+      "data": {},
+      "position": {
+        "x": 540,
+        "y": 460
+      }
+    },
+    {
+      "id": "rd",
+      "type": "retriever.dense",
+      "data": {
+        "k": 5
+      },
+      "position": {
+        "x": 790,
+        "y": 180
+      }
+    },
+    {
+      "id": "rb",
+      "type": "retriever.bm25",
+      "data": {},
+      "position": {
+        "x": 790,
+        "y": 460
+      }
+    },
+    {
+      "id": "hy",
+      "type": "retriever.hybrid",
+      "data": {},
+      "position": {
+        "x": 1040,
+        "y": 320
+      }
+    },
+    {
+      "id": "rr",
+      "type": "retriever.rerank",
+      "data": {
+        "method": "mmr"
+      },
+      "position": {
+        "x": 1290,
+        "y": 320
+      }
+    },
+    {
+      "id": "ans",
+      "type": "rag.answer",
+      "data": {
+        "k": 4
+      },
+      "position": {
+        "x": 1540,
+        "y": 180
+      }
+    },
+    {
+      "id": "ev",
+      "type": "eval.rag",
+      "data": {},
+      "position": {
+        "x": 1540,
+        "y": 460
+      }
+    },
+    {
+      "id": "out",
+      "type": "output.answer",
+      "data": {},
+      "position": {
+        "x": 1790,
+        "y": 180
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "d",
+      "target": "ch",
+      "sourceHandle": "out",
+      "targetHandle": "docs"
+    },
+    {
+      "source": "ch",
+      "target": "vs",
+      "sourceHandle": "out",
+      "targetHandle": "chunks"
+    },
+    {
+      "source": "ch",
+      "target": "bm",
+      "sourceHandle": "out",
+      "targetHandle": "chunks"
+    },
+    {
+      "source": "vs",
+      "target": "rd",
+      "sourceHandle": "out",
+      "targetHandle": "vectorstore"
+    },
+    {
+      "source": "bm",
+      "target": "rb",
+      "sourceHandle": "out",
+      "targetHandle": "bm25"
+    },
+    {
+      "source": "rd",
+      "target": "hy",
+      "sourceHandle": "out",
+      "targetHandle": "dense"
+    },
+    {
+      "source": "rb",
+      "target": "hy",
+      "sourceHandle": "out",
+      "targetHandle": "lexical"
+    },
+    {
+      "source": "hy",
+      "target": "rr",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "q",
+      "target": "ans",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "rr",
+      "target": "ans",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "ans",
+      "target": "out",
+      "sourceHandle": "answer",
+      "targetHandle": "in"
+    },
+    {
+      "source": "q",
+      "target": "ev",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "ans",
+      "target": "ev",
+      "sourceHandle": "answer",
+      "targetHandle": "answer"
+    },
+    {
+      "source": "ans",
+      "target": "ev",
+      "sourceHandle": "context",
+      "targetHandle": "context"
+    }
+  ]
+}

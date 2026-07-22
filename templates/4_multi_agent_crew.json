@@ -1,0 +1,128 @@
+{
+  "name": "\u2463 Multi-Agent Crew (evaluator-optimizer)",
+  "description": "Planner \u2192 Researcher \u2192 Writer \u2192 Critic collaborate; Critic drives revisions",
+  "nodes": [
+    {
+      "id": "q",
+      "type": "input.query",
+      "data": {
+        "text": "Write a grounded explanation of multi-agent systems and their patterns."
+      },
+      "position": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    {
+      "id": "d",
+      "type": "input.docs",
+      "data": {
+        "source": "data/agentic_ai.md"
+      },
+      "position": {
+        "x": 40,
+        "y": 320
+      }
+    },
+    {
+      "id": "ch",
+      "type": "rag.chunker",
+      "data": {},
+      "position": {
+        "x": 290,
+        "y": 320
+      }
+    },
+    {
+      "id": "vs",
+      "type": "rag.vectorstore",
+      "data": {},
+      "position": {
+        "x": 540,
+        "y": 320
+      }
+    },
+    {
+      "id": "rd",
+      "type": "retriever.dense",
+      "data": {},
+      "position": {
+        "x": 790,
+        "y": 320
+      }
+    },
+    {
+      "id": "cr",
+      "type": "crew.multiagent",
+      "data": {
+        "process": "evaluator_optimizer"
+      },
+      "position": {
+        "x": 1040,
+        "y": 180
+      }
+    },
+    {
+      "id": "g",
+      "type": "util.responsible",
+      "data": {},
+      "position": {
+        "x": 1290,
+        "y": 180
+      }
+    },
+    {
+      "id": "out",
+      "type": "output.answer",
+      "data": {},
+      "position": {
+        "x": 1540,
+        "y": 180
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "d",
+      "target": "ch",
+      "sourceHandle": "out",
+      "targetHandle": "docs"
+    },
+    {
+      "source": "ch",
+      "target": "vs",
+      "sourceHandle": "out",
+      "targetHandle": "chunks"
+    },
+    {
+      "source": "vs",
+      "target": "rd",
+      "sourceHandle": "out",
+      "targetHandle": "vectorstore"
+    },
+    {
+      "source": "q",
+      "target": "cr",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "rd",
+      "target": "cr",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "cr",
+      "target": "g",
+      "sourceHandle": "answer",
+      "targetHandle": "text"
+    },
+    {
+      "source": "g",
+      "target": "out",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    }
+  ]
+}

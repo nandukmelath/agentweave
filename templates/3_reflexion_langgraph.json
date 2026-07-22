@@ -1,0 +1,113 @@
+{
+  "name": "\u2462 Reflexion (LangGraph state machine)",
+  "description": "Stateful generate \u2192 reflect \u2192 revise loop until the answer is faithful",
+  "nodes": [
+    {
+      "id": "q",
+      "type": "input.query",
+      "data": {
+        "text": "Explain reflexion agents and why they improve faithfulness."
+      },
+      "position": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    {
+      "id": "d",
+      "type": "input.docs",
+      "data": {
+        "source": "data/agentic_ai.md"
+      },
+      "position": {
+        "x": 40,
+        "y": 320
+      }
+    },
+    {
+      "id": "ch",
+      "type": "rag.chunker",
+      "data": {},
+      "position": {
+        "x": 290,
+        "y": 320
+      }
+    },
+    {
+      "id": "vs",
+      "type": "rag.vectorstore",
+      "data": {},
+      "position": {
+        "x": 540,
+        "y": 320
+      }
+    },
+    {
+      "id": "rd",
+      "type": "retriever.dense",
+      "data": {},
+      "position": {
+        "x": 790,
+        "y": 320
+      }
+    },
+    {
+      "id": "rf",
+      "type": "flow.reflexion",
+      "data": {
+        "max_iters": 2
+      },
+      "position": {
+        "x": 1040,
+        "y": 180
+      }
+    },
+    {
+      "id": "out",
+      "type": "output.answer",
+      "data": {},
+      "position": {
+        "x": 1290,
+        "y": 180
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "d",
+      "target": "ch",
+      "sourceHandle": "out",
+      "targetHandle": "docs"
+    },
+    {
+      "source": "ch",
+      "target": "vs",
+      "sourceHandle": "out",
+      "targetHandle": "chunks"
+    },
+    {
+      "source": "vs",
+      "target": "rd",
+      "sourceHandle": "out",
+      "targetHandle": "vectorstore"
+    },
+    {
+      "source": "q",
+      "target": "rf",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "rd",
+      "target": "rf",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "rf",
+      "target": "out",
+      "sourceHandle": "answer",
+      "targetHandle": "in"
+    }
+  ]
+}

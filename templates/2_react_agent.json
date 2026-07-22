@@ -1,0 +1,147 @@
+{
+  "name": "\u2461 ReAct Agent (tools + knowledge base)",
+  "description": "ReAct reasoning loop calling calculator + SQL + knowledge-base tools",
+  "nodes": [
+    {
+      "id": "q",
+      "type": "input.query",
+      "data": {
+        "text": "Compute sqrt(144), then explain what a ReAct agent is using the docs."
+      },
+      "position": {
+        "x": 40,
+        "y": 180
+      }
+    },
+    {
+      "id": "d",
+      "type": "input.docs",
+      "data": {
+        "source": "data/agentic_ai.md"
+      },
+      "position": {
+        "x": 40,
+        "y": 460
+      }
+    },
+    {
+      "id": "ch",
+      "type": "rag.chunker",
+      "data": {},
+      "position": {
+        "x": 290,
+        "y": 460
+      }
+    },
+    {
+      "id": "vs",
+      "type": "rag.vectorstore",
+      "data": {},
+      "position": {
+        "x": 540,
+        "y": 460
+      }
+    },
+    {
+      "id": "rd",
+      "type": "retriever.dense",
+      "data": {},
+      "position": {
+        "x": 790,
+        "y": 460
+      }
+    },
+    {
+      "id": "calc",
+      "type": "agent.tool",
+      "data": {
+        "tool": "calculator"
+      },
+      "position": {
+        "x": 540,
+        "y": 40
+      }
+    },
+    {
+      "id": "sql",
+      "type": "agent.tool",
+      "data": {
+        "tool": "sql"
+      },
+      "position": {
+        "x": 540,
+        "y": 180
+      }
+    },
+    {
+      "id": "re",
+      "type": "agent.react",
+      "data": {
+        "max_steps": 5
+      },
+      "position": {
+        "x": 1040,
+        "y": 180
+      }
+    },
+    {
+      "id": "out",
+      "type": "output.answer",
+      "data": {},
+      "position": {
+        "x": 1290,
+        "y": 180
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "d",
+      "target": "ch",
+      "sourceHandle": "out",
+      "targetHandle": "docs"
+    },
+    {
+      "source": "ch",
+      "target": "vs",
+      "sourceHandle": "out",
+      "targetHandle": "chunks"
+    },
+    {
+      "source": "vs",
+      "target": "rd",
+      "sourceHandle": "out",
+      "targetHandle": "vectorstore"
+    },
+    {
+      "source": "q",
+      "target": "re",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "calc",
+      "target": "re",
+      "sourceHandle": "out",
+      "targetHandle": "tools"
+    },
+    {
+      "source": "sql",
+      "target": "re",
+      "sourceHandle": "out",
+      "targetHandle": "tools"
+    },
+    {
+      "source": "rd",
+      "target": "re",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "re",
+      "target": "out",
+      "sourceHandle": "answer",
+      "targetHandle": "in"
+    }
+  ]
+}

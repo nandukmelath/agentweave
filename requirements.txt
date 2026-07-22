@@ -1,0 +1,16 @@
+# --- Core (required) ---
+fastapi
+uvicorn[standard]
+python-multipart
+numpy
+pypdf
+pillow
+httpx
+
+# --- Optional: real LLM providers (offline grounded model works without these) ---
+openai            # OpenAI + Groq (OpenAI-compatible) chat
+# groq            # optional native client (not required; we use the openai client)
+
+# --- Optional: better embeddings / neural captioning ---
+sentence-transformers   # MiniLM embeddings (default is a zero-download hashing embedder)
+# transformers          # BLIP image captioning (mm.caption use_model=true)

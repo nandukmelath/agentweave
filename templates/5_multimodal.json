@@ -1,0 +1,96 @@
+{
+  "name": "\u2464 Multimodal Agent (caption \u00b7 VQA \u00b7 inspect)",
+  "description": "Upload an image, then caption it, answer a visual question, and inspect it",
+  "nodes": [
+    {
+      "id": "img",
+      "type": "mm.image",
+      "data": {
+        "path": ""
+      },
+      "position": {
+        "x": 40,
+        "y": 180
+      }
+    },
+    {
+      "id": "q",
+      "type": "input.query",
+      "data": {
+        "text": "What is the dominant colour?"
+      },
+      "position": {
+        "x": 40,
+        "y": 460
+      }
+    },
+    {
+      "id": "cap",
+      "type": "mm.caption",
+      "data": {},
+      "position": {
+        "x": 290,
+        "y": 40
+      }
+    },
+    {
+      "id": "vqa",
+      "type": "mm.vqa",
+      "data": {},
+      "position": {
+        "x": 290,
+        "y": 320
+      }
+    },
+    {
+      "id": "insp",
+      "type": "mm.docinspect",
+      "data": {},
+      "position": {
+        "x": 290,
+        "y": 600
+      }
+    },
+    {
+      "id": "out",
+      "type": "output.answer",
+      "data": {},
+      "position": {
+        "x": 540,
+        "y": 40
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "img",
+      "target": "cap",
+      "sourceHandle": "out",
+      "targetHandle": "image"
+    },
+    {
+      "source": "img",
+      "target": "vqa",
+      "sourceHandle": "out",
+      "targetHandle": "image"
+    },
+    {
+      "source": "q",
+      "target": "vqa",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "img",
+      "target": "insp",
+      "sourceHandle": "out",
+      "targetHandle": "image"
+    },
+    {
+      "source": "cap",
+      "target": "out",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    }
+  ]
+}

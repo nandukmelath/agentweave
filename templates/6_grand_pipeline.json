@@ -1,0 +1,223 @@
+{
+  "name": "\u2465 Grand Agentic-RAG Pipeline (everything)",
+  "description": "Parent-doc + hybrid + compression retrieval \u2192 Agentic RAG (self-correcting) \u2192 multi-agent crew \u2192 responsible-AI guard \u2192 eval",
+  "nodes": [
+    {
+      "id": "q",
+      "type": "input.query",
+      "data": {
+        "text": "Summarize how advanced retrievers, agentic RAG, and multi-agent systems fit together."
+      },
+      "position": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    {
+      "id": "d",
+      "type": "input.docs",
+      "data": {
+        "source": "data/agentic_ai.md"
+      },
+      "position": {
+        "x": 40,
+        "y": 460
+      }
+    },
+    {
+      "id": "ch",
+      "type": "rag.chunker",
+      "data": {
+        "strategy": "recursive",
+        "size": 500
+      },
+      "position": {
+        "x": 290,
+        "y": 460
+      }
+    },
+    {
+      "id": "vs",
+      "type": "rag.vectorstore",
+      "data": {},
+      "position": {
+        "x": 540,
+        "y": 320
+      }
+    },
+    {
+      "id": "bm",
+      "type": "rag.bm25",
+      "data": {},
+      "position": {
+        "x": 540,
+        "y": 600
+      }
+    },
+    {
+      "id": "rd",
+      "type": "retriever.dense",
+      "data": {
+        "k": 6
+      },
+      "position": {
+        "x": 790,
+        "y": 320
+      }
+    },
+    {
+      "id": "rb",
+      "type": "retriever.bm25",
+      "data": {},
+      "position": {
+        "x": 790,
+        "y": 600
+      }
+    },
+    {
+      "id": "hy",
+      "type": "retriever.hybrid",
+      "data": {},
+      "position": {
+        "x": 1040,
+        "y": 460
+      }
+    },
+    {
+      "id": "cmp",
+      "type": "retriever.compression",
+      "data": {},
+      "position": {
+        "x": 1290,
+        "y": 460
+      }
+    },
+    {
+      "id": "ar",
+      "type": "flow.agentic_rag",
+      "data": {
+        "k": 4,
+        "max_iters": 2
+      },
+      "position": {
+        "x": 1540,
+        "y": 180
+      }
+    },
+    {
+      "id": "cr",
+      "type": "crew.multiagent",
+      "data": {
+        "process": "sequential"
+      },
+      "position": {
+        "x": 1540,
+        "y": 460
+      }
+    },
+    {
+      "id": "g",
+      "type": "util.responsible",
+      "data": {},
+      "position": {
+        "x": 1790,
+        "y": 320
+      }
+    },
+    {
+      "id": "out",
+      "type": "output.answer",
+      "data": {},
+      "position": {
+        "x": 2040,
+        "y": 320
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "d",
+      "target": "ch",
+      "sourceHandle": "out",
+      "targetHandle": "docs"
+    },
+    {
+      "source": "ch",
+      "target": "vs",
+      "sourceHandle": "out",
+      "targetHandle": "chunks"
+    },
+    {
+      "source": "ch",
+      "target": "bm",
+      "sourceHandle": "out",
+      "targetHandle": "chunks"
+    },
+    {
+      "source": "vs",
+      "target": "rd",
+      "sourceHandle": "out",
+      "targetHandle": "vectorstore"
+    },
+    {
+      "source": "bm",
+      "target": "rb",
+      "sourceHandle": "out",
+      "targetHandle": "bm25"
+    },
+    {
+      "source": "rd",
+      "target": "hy",
+      "sourceHandle": "out",
+      "targetHandle": "dense"
+    },
+    {
+      "source": "rb",
+      "target": "hy",
+      "sourceHandle": "out",
+      "targetHandle": "lexical"
+    },
+    {
+      "source": "hy",
+      "target": "cmp",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "q",
+      "target": "ar",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "cmp",
+      "target": "ar",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "q",
+      "target": "cr",
+      "sourceHandle": "out",
+      "targetHandle": "query"
+    },
+    {
+      "source": "cmp",
+      "target": "cr",
+      "sourceHandle": "out",
+      "targetHandle": "retriever"
+    },
+    {
+      "source": "ar",
+      "target": "g",
+      "sourceHandle": "answer",
+      "targetHandle": "text"
+    },
+    {
+      "source": "g",
+      "target": "out",
+      "sourceHandle": "out",
+      "targetHandle": "in"
+    }
+  ]
+}
